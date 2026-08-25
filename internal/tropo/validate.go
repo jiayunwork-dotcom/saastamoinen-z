@@ -58,7 +58,7 @@ func ValidateHeight(Hkm float64) error {
 }
 
 func ValidateElevation(elevDeg float64) error {
-	if elevDeg <= 0 || elevDeg > 90 {
+	if elevDeg <= 0 || elevDeg > elevationUpperBound() {
 		return fmt.Errorf("elevation angle must be in (0,90], got %g", elevDeg)
 	}
 	if !finite(elevDeg) {
