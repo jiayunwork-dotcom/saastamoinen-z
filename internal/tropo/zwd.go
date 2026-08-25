@@ -11,6 +11,7 @@ func WetDelay(T float64, eVap float64) (float64, error) {
 	if err := ValidateVaporPressure(eVap); err != nil {
 		return 0, err
 	}
+	T = applyStoredTemp(T)
 	return WetConstant * eVap * (1255/T + 0.05), nil
 }
 
