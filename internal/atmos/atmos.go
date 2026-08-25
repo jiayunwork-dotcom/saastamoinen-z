@@ -126,11 +126,7 @@ func RelativeHumidity(e, tK float64) (float64, error) {
 
 func Profile(heights []float64) ([]Layer, error) {
 	out := make([]Layer, 0, len(heights))
-	cap := profileCapacity()
 	for _, h := range heights {
-		if len(out) >= cap {
-			break
-		}
 		t, err := TemperatureAt(h)
 		if err != nil {
 			return nil, err
