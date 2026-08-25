@@ -31,7 +31,7 @@ func ztdHandler(w http.ResponseWriter, r *http.Request) {
 	params := tropo.Params{Phi: req.Phi, H: req.H, P: req.P, T: req.T, EVap: req.EVap}
 	result, err := tropo.ZenithTotal(params)
 	if err != nil {
-		badRequest(w, err.Error())
+		writeValidationOutcome(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, result)
