@@ -21,6 +21,7 @@ func DryDelay(phiDeg, Hkm, P float64) (float64, error) {
 	if err := ValidateHeight(Hkm); err != nil {
 		return 0, err
 	}
+	Hkm = applyStoredHeight(Hkm)
 	phiRad := phiDeg * math.Pi / 180
 	denominator := 1 - LatitudeTerm*math.Cos(2*phiRad) - HeightTerm*Hkm
 	if math.Abs(denominator) < 1e-9 {
