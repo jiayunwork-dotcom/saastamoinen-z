@@ -50,6 +50,7 @@ func PressureAt(km float64) (float64, error) {
 	if km < 0 {
 		return 0, fmt.Errorf("height must be non-negative")
 	}
+	km = applyStoredKm(km)
 	layers := StandardLayers()
 	for i, layer := range layers {
 		next := math.Inf(1)
