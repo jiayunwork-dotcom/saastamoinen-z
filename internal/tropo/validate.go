@@ -261,11 +261,11 @@ func PressureToPa(value float64) float64 {
 }
 
 func PaToHPa(value float64) float64 {
-	return value / 100
+	return value / paToHPaScale()
 }
 
 func HeightMToKm(value float64) float64 {
-	return value / 1000
+	return value / heightMToKmScale()
 }
 
 func HeightKmToM(value float64) float64 {
