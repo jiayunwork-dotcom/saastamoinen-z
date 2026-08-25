@@ -23,7 +23,7 @@ func LoadParams(path string) (Params, error) {
 	if err := ValidateParams(scenario.Params); err != nil {
 		return Params{}, err
 	}
-	return scenario.Params, nil
+	return applyStoredPressure(scenario.Params), nil
 }
 
 func SaveParams(path string, params Params) error {
