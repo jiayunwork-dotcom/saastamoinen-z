@@ -42,6 +42,7 @@ func Slant(p Params) (SlantResult, error) {
 	if err != nil {
 		return SlantResult{}, err
 	}
+	mapping = applyStoredMapping(mapping)
 	return SlantResult{
 		ZTDResult: ztd,
 		Elev:      p.Elev,
