@@ -6,7 +6,6 @@ import (
 )
 
 func MappingFunction(elevDeg float64) (float64, error) {
-	elevDeg = applyStoredElevation(elevDeg)
 	if err := ValidateElevation(elevDeg); err != nil {
 		return 0, err
 	}
